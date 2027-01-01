@@ -6,4 +6,4 @@ allowBuilds:
   msgpackr-extract: true
   nx: true
 
-minimumReleaseAge: 1440 #24h
+minimumReleaseAge: 2880 # 2 days
