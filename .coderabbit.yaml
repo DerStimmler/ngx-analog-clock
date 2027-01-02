@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+
+reviews:
+  profile: quiet
+  # CodeRabbit comments only: it neither approves nor requests changes.
+  auto_approvals:
+    enabled: false
+  fail_commit_status: false
+  high_level_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  in_progress_fortune: false
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    # Open-source reviews are rate limited: request follow-ups with `@coderabbitai review`.
+    auto_incremental_review: false
+    ignore_usernames:
+      - 'renovate[bot]'
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: 'Use Conventional Commits, with `!` before the colon for breaking changes.'
+    description:
+      mode: 'off'
+  finishing_touches:
+    unit_tests:
+      enabled: false
+  # Lock files, dist/ and binary assets are already excluded by default.
+  path_filters:
+    - '!**/.angular/**'
+    - '!**/.nx/**'
+    - '!LICENSE.md'
+  path_instructions:
+    - path: '**/*'
+      instructions: >-
+        Report bugs, security problems and breaking changes. Skip formatting and
+        style: Prettier and ESLint run in CI.
+    - path: 'libs/ngx-analog-clock/**'
+      instructions: >-
+        Published Angular library. It must build with every Angular version in the
+        lib-compatibility-check matrix and satisfy the `@angular/core` peer
+        dependency range. Component inputs and their defaults are public API: flag
+        breaking changes and changes that leave the input table in README.md stale.
+        Keep the component standalone, OnPush and signal based, without new
+        runtime dependencies.
+    - path: 'apps/demo/**'
+      instructions: >-
+        Demo site deployed to GitHub Pages under /ngx-analog-clock/. It is not
+        published to npm, so do not ask for library-grade API stability here.
+    - path: '.github/workflows/**'
+      instructions: >-
+        publish-package.yml publishes to npm with NPM_TOKEN on `v*` tags. Flag
+        secrets exposed to untrusted code and broader token permissions than a job
+        needs.
+  tools:
+    # CI runs ESLint with the workspace config.
+    eslint:
+      enabled: false
+    languagetool:
+      enabled: false
+
+chat:
+  art: false
